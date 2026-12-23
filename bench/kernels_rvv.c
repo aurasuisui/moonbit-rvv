@@ -36,7 +36,7 @@ int64_t k_sum(const int32_t *a, int32_t n, int32_t reps) {
     while (i < n) {
       size_t vl = __riscv_vsetvl_e32m1((size_t)(n - i));
       vint32m1_t v = __riscv_vle32_v_i32m1(a + i, vl);
-      acc = __riscv_vwadd_wv_i64m2(acc, v, vl);
+      acc = __riscv_vwadd_wv_i64m2_tu(acc, acc, v, vl);
       i += (int32_t)vl;
     }
     vint64m1_t red = __riscv_vredsum_vs_i64m2_i64m1(
@@ -116,7 +116,7 @@ int64_t k_dot(const int32_t *a, const int32_t *b, int32_t n, int32_t reps) {
       size_t vl = __riscv_vsetvl_e32m1((size_t)(n - i));
       vint32m1_t va = __riscv_vle32_v_i32m1(a + i, vl);
       vint32m1_t vb = __riscv_vle32_v_i32m1(b + i, vl);
-      acc = __riscv_vwmacc_vv_i64m2(acc, va, vb, vl);
+      acc = __riscv_vwmacc_vv_i64m2_tu(acc, va, vb, vl);
       i += (int32_t)vl;
     }
     vint64m1_t red = __riscv_vredsum_vs_i64m2_i64m1(
